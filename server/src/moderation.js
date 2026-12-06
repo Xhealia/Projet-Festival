@@ -1,20 +1,12 @@
+import { readText } from "./ocr.js";
+import { hasBlockedWord, moderateText } from "./textModeration.js";
+
 const SCORE_THRESHOLD = Number(process.env.MODERATION_THRESHOLD || 0.5);
 
-// Catégories de texte demandées à Sightengine
-const TEXT_CATEGORIES = [
-  "sexual", "insult", "discriminatory", "inappropriate", // "gros mots"
-  "email", "phone_number",                               // infos personnelles
-];
-const PROFANITY_SET = ["sexual", "insult", "discriminatory", "inappropriate"];
-const PERSONAL_SET = ["email", "phone_number"];
-
-export async function moderateImage(buffer, mimetype = "image/png") {
+async function checkImage(buffer, mimetype) {
   const form = new FormData();
   form.append("media", new Blob([buffer], { type: mimetype }), "drawing.png");
-  form.append("models", "nudity-2.1,offensive,text-content-2.0");
-  form.append("text_categories", TEXT_CATEGORIES.join(","));
-  form.append("opt_lang", "fr");
-  form.append("opt_countries", "fr");
+  form.append("models", "nudity-2.1,offensive");
   form.append("api_user", process.env.SIGHTENGINE_USER);
   form.append("api_secret", process.env.SIGHTENGINE_SECRET);
 
@@ -24,7 +16,7 @@ export async function moderateImage(buffer, mimetype = "image/png") {
   });
   if (!res.ok) {
     const body = await res.text();
-    console.error("Détail modération :", res.status, body);
+    console.error("Détail modération image :", res.status, body);
     throw new Error(`Modération indisponible (${res.status})`);
   }
   const data = await res.json();
@@ -33,8 +25,6 @@ export async function moderateImage(buffer, mimetype = "image/png") {
 
   const n = data.nudity ?? {};
   const o = data.offensive ?? {};
-  const detected = data.text?.detected_categories ?? [];
-
   const scores = {
     sexual_activity: n.sexual_activity ?? 0,
     sexual_display: n.sexual_display ?? 0,
@@ -44,9 +34,28 @@ export async function moderateImage(buffer, mimetype = "image/png") {
     supremacist: o.supremacist ?? 0,
     terrorist: o.terrorist ?? 0,
     middle_finger: o.middle_finger ?? 0,
-    text_profanity: detected.some((c) => PROFANITY_SET.includes(c)) ? 1 : 0,
-    text_personal: detected.some((c) => PERSONAL_SET.includes(c)) ? 1 : 0,
   };
   const worst = Math.max(...Object.values(scores));
   return { flagged: worst >= SCORE_THRESHOLD, scores }
+}
+
+export async function moderateImage(buffer, mimetype = "image/png") {
+  const start = Date.now();
+
+  const text = await readText(buffer);
+
+  if (text) {
+    if (hasBlockedWord(text)) return { flagged: true, reason: "text" };
+    const verdict = await moderateText(text);
+    if (verdict.flagged) return { flagged: true, reason: "text" };
+  }
+
+  const image = await checkImage(buffer, mimetype);
+  console.log(`[modération] ${Date.now() - start} ms, texte lu : ${text ?
+    "oui" : "non"}`);
+  return {
+    flagged: image.flagged,
+    reason: image.flagged ? "image" : null,
+    scores: image.scores,
+  };
 }

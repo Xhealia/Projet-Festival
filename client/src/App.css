@@ -193,3 +193,8 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+.intro {
+margin: 0 0 16px;
+max-width: 60ch;
+}

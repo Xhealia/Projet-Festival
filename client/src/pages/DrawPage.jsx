@@ -39,6 +39,11 @@ export default function DrawPage() {
     return (
         <section className='draw-page'>
             <h1>Dessine ta créature marine</h1>
+            <p className='intro'>
+Dessine un sous-marin ou une créature, puis envoie-la. Elle est
+vérifiée
+automatiquement, puis elle nage dans l’aquarium commun.
+</p>
             <div className='draw-layout'>
                 <DrawingCanvas ref={canvasRef} color={color} size={size} tool={tool}
                 />
