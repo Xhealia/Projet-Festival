@@ -1,21 +1,23 @@
 import { useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
 import DrawingCanvas from '../components/DrawingCanvas.jsx';
 import ColorPalette from '../components/ColorPalette.jsx';
 import ToolPanel from '../components/ToolPanel.jsx';
 import { submitDrawing } from '../api.js';
+
 const MESSAGES = {
     loading: 'Analyse de ton dessin en cours...',
     approved: 'Dessin validé ! Il nage maintenant dans l’aquarium.',
     rejected: 'Ce dessin n’a pas été accepté par la modération. Tu peux en dessiner un autre.',
     error: 'Une erreur est survenue, réessaie dans un instant.',
 };
+
 export default function DrawPage() {
     const canvasRef = useRef(null);
     const [color, setColor] = useState('#0b3d91');
     const [size, setSize] = useState(8);
     const [tool, setTool] = useState('pen');
     const [status, setStatus] = useState('idle');
+
     const handleSubmit = async () => {
         setStatus('loading');
         try {
@@ -33,6 +35,7 @@ export default function DrawPage() {
             setStatus('error');
         }
     };
+    
     return (
         <section className='draw-page'>
             <h1>Dessine ta créature marine</h1>
@@ -60,10 +63,6 @@ export default function DrawPage() {
                     </button>
                     <p role='status' className={`message ${status}`}>{MESSAGES[status]}
                     </p>
-                    {status === 'approved' && (
-                        <Link to='/aquarium' className='link-button'>Voir
-                            l’aquarium</Link>
-                    )}
                 </aside>
             </div>
         </section>

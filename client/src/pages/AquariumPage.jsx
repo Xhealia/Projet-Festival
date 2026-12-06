@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import Aquarium from '../components/Aquarium.jsx';
 import { listDrawings } from '../api.js';
 
@@ -21,10 +20,7 @@ export default function AquariumPage() {
             {state === 'error' && <p className='message error'>Impossible de
                 charger les dessins.</p>}
             {state === 'ready' && drawings.length === 0 && (
-                <p>
-                    L’aquarium est vide. <Link to='/'>Dessine la première créature !
-                    </Link>
-                </p>
+                <p>L’aquarium est vide pour le moment.</p>
             )}
             {state === 'ready' && drawings.length > 0 && <Aquarium drawings=
                 {drawings} />}
