@@ -17,32 +17,6 @@ h1 {
   margin-top: 0;
 }
 
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 24px;
-  background: var(--bleu);
-  color: #fff;
-}
-
-.navbar nav {
-  display: flex;
-  gap: 8px;
-}
-
-.navbar a {
-  color: #fff;
-  text-decoration: none;
-  padding: 6px 12px;
-  borderradius: 6px;
-}
-
-.navbar a.active {
-  background: rgba(255, 255, 255, 0.25);
-  font-weight: 600;
-}
-
 .page {
   max-width: 1100px;
   margin: 0 auto;
@@ -60,7 +34,7 @@ h1 {
   width: 100%;
   height: auto;
   border: 2px solid var(--bleu);
-  borderradius: 8px;
+  border-radius: 8px;
   background: #fff;
   touch-action: none;
   cursor: crosshair;
@@ -149,18 +123,7 @@ button:disabled {
 button:focus-visible,
 a:focus-visible {
   outline: 3px solid #ff9f1c;
-  outlineoffset: 2px;
-}
-
-.link-button {
-  display: block;
-  text-align: center;
-  padding: 10px;
-  borderradius: 6px;
-  background: var(--bleu-clair);
-  color: var(--bleu);
-  textdecoration: none;
-  font-weight: 600;
+  outline-offset: 2px;
 }
 
 .message.approved {
@@ -229,4 +192,9 @@ a:focus-visible {
   .draw-layout {
     grid-template-columns: 1fr;
   }
+}
+
+.intro {
+margin: 0 0 16px;
+max-width: 60ch;
 }

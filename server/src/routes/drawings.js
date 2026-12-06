@@ -4,6 +4,29 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 
+const MAX_DISPLAYED = 30;
+
+// Dessins triés du plus ancien au plus récent
+async function listByDate(uploadDir) {
+    const names = (await fs.readdir(uploadDir)).filter((f) =>
+        f.endsWith(".png"));
+    const files = await Promise.all(
+        names.map(async (f) => ({
+            name: f,
+            time: (await fs.stat(path.join(uploadDir, f))).mtimeMs,
+        }))
+    );
+    return files.sort((a, b) => a.time - b.time);
+}
+// Supprime les plus anciens dessins au-delà de la limite
+async function pruneOldest(uploadDir) {
+    const files = await listByDate(uploadDir);
+    const extra = files.slice(0, Math.max(0, files.length - MAX_DISPLAYED));
+    await Promise.all(extra.map((f) => fs.unlink(path.join(uploadDir,
+        f.name))));
+}
+
+
 export function drawingsRouter({ moderate, uploadDir }) {
     const router = Router();
     const upload = multer({
@@ -22,6 +45,12 @@ export function drawingsRouter({ moderate, uploadDir }) {
             const id = randomUUID();
             await fs.mkdir(uploadDir, { recursive: true });
             await fs.writeFile(path.join(uploadDir, `${id}.png`), req.file.buffer);
+            try {
+                await pruneOldest(uploadDir);
+            } catch (err) {
+                console.error("Nettoyage impossible :", err);
+            }
+
             return res.status(201).json({ status: "approved", id, url: `/uploads/${id}.png` });
         } catch (err) {
             console.error(err);
@@ -31,8 +60,11 @@ export function drawingsRouter({ moderate, uploadDir }) {
 
     router.get("/", async (_req, res) => {
         await fs.mkdir(uploadDir, { recursive: true });
-        const files = (await fs.readdir(uploadDir)).filter((f) => f.endsWith(".png"));
-        res.json(files.map((f) => ({ id: f.replace(".png", ""), url: `/uploads/${f}` })));
+        const recent = (await listByDate(uploadDir)).slice(-MAX_DISPLAYED);
+        res.json(recent.map((f) => ({
+            id: f.name.replace(".png", ""), url:
+                `/uploads/${f.name}`
+        })));
     });
 
     return router;
