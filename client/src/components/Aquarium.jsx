@@ -1,3 +1,5 @@
+import TransparentImage from './TransparentImage.jsx';
+
 function swimParams(id) {
     const n = [...id].reduce((acc, c) => acc + c.charCodeAt(0), 0);
     return {
@@ -7,24 +9,26 @@ function swimParams(id) {
         size: 100 + (n % 80),
     };
 }
+
 export default function Aquarium({ drawings }) {
     return (
-        <section className="aquarium" aria-label="Aquarium">
+        <section className='aquarium' aria-label='Aquarium'>
             {drawings.map(({ id, url }) => {
                 const p = swimParams(id);
                 return (
                     <div
                         key={id}
-                        className="fish"
+                        className='fish'
                         style={{
-                            top: `${p.top}%`, "--dur": `${p.duration}s`, "--delay":
-                                `${p.delay}s`
+                            top: `${p.top}%`,
+                            '--dur': `${p.duration}s`,
+                            '--delay': `${p.delay}s`,
                         }}
                     >
-                        <img src={url} alt="Dessin animé" style={{ width: p.size }} />
+                        <TransparentImage url={url} alt='Dessin animé' width={p.size} />
                     </div>
                 );
             })}
-        </section >
+        </section>
     );
 }
