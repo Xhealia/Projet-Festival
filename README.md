@@ -1,6 +1,6 @@
 # Atelier sous-marin animé
 
-[![CI](https://github.com/Xhealia/Projet-Festival/actions/workflows/ci.yml/badge.svg)](https://github.com/Xhealia/Projet-Festival/actions/workflows/ci.yml) 
+[![CI](https://github.com/Xhealia/Projet-Festival/actions/workflows/ci.yml/badge.svg)](https://github.com/Xhealia/Projet-Festival/actions/workflows/ci.yml)  
 
 **Démo en ligne : http://84.235.237.39:8080/**
 
