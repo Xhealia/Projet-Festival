@@ -4,8 +4,10 @@ import os from "node:os";
 import path from "node:path";
 import { describe, it, expect } from "vitest";
 import { createApp } from "../src/app.js";
+import { tmpDir } from "./helpers.js";
 
-const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+const png = Buffer.from(
+    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
     "base64"
 );
 
@@ -24,22 +26,17 @@ function fillDir(n) {
 describe("limite de 30 dessins", () => {
     it("GET ne renvoie que les 30 plus récents", async () => {
         const uploadDir = fillDir(32);
-        const res = await request(createApp({ uploadDir })).get("/api/drawings");
+        const res = await request(createApp({ uploadDir, dataDir: tmpDir("data") })).get("/api/drawings");
         expect(res.status).toBe(200);
         expect(res.body).toHaveLength(30);
         const ids = res.body.map((d) => d.id);
         expect(ids).not.toContain("d00");
         expect(ids).toContain("d31");
     });
-    
+
     it("POST supprime du disque les plus anciens au-delà de 30", async () => {
         const uploadDir = fillDir(30);
-        const app = createApp({
-            uploadDir, moderate: async () => ({
-                flagged:
-                    false
-            })
-        });
+        const app = createApp({ uploadDir, dataDir: tmpDir("data"), moderate: async () => ({ flagged: false }) });
         const res = await request(app)
             .post("/api/drawings")
             .attach("image", png, { filename: "d.png", contentType: "image/png" });

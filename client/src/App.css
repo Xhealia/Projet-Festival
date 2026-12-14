@@ -220,3 +220,55 @@ button.primary {
   padding-left: 18px;
   margin: 0;
 }
+
+.aquarium-screen {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  overflow: hidden;
+  background: linear-gradient(#bfe9ff, #3d8fcf);
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+
+.aquarium {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.fish {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: center center;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.fish img {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.fish.arriving img {
+  filter: drop-shadow(0 0 18px rgba(255, 240, 160, 0.9));
+}
+
+.fs-btn {
+  position: absolute;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  transition: opacity 0.6s;
+}
+
+.fs-btn.idle {
+  opacity: 0;
+}

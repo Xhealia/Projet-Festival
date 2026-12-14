@@ -1,48 +1,79 @@
-import { useEffect, useState } from "react";
-import Aquarium from "../components/Aquarium.jsx";
-import { listDrawings } from "../api.js";
+import { useEffect, useRef, useState } from 'react';
+import Aquarium from '../components/Aquarium.jsx';
+import { listDrawings } from '../api.js';
+import { useKiosk } from '../kiosk.js';
+import { mergeItems } from '../mergeItems.js';
 
-const REFRESH_MS = 10000;
+const REFRESH_MS = 4000;
+const LEAVE_MS = 1500;
+const HIDE_BUTTON_MS = 3000;
 
 export default function AquariumPage() {
-    const [drawings, setDrawings] = useState([]);
-    const [state, setState] = useState("loading");
+    const [items, setItems] = useState([]);
+    const firstLoad = useRef(true);
+    const [idle, setIdle] = useState(false);
+    const { isFullscreen, toggleFullscreen, supported } = useKiosk();
 
     useEffect(() => {
         let active = true;
+        const timers = [];
         const load = () =>
             listDrawings()
                 .then((list) => {
                     if (!active) return;
-                    setDrawings(list);
-                    setState("ready");
+                    const first = firstLoad.current;
+                    firstLoad.current = false;
+                    setItems((prev) => mergeItems(prev, list, first));
+                    // On retire du DOM ceux qui ont fini de disparaître
+                    timers.push(
+                        setTimeout(() => {
+                            if (active) setItems((prev) => prev.filter((i) => !i.leaving));
+                        }, LEAVE_MS)
+                    );
                 })
                 .catch(() => {
-                    if (active) setState((s) => (s === "ready" ? s : "error"))
+                    // Pas de texte sur cette page : on réessaie simplement au prochain tour
                 });
         load();
         const timer = setInterval(load, REFRESH_MS);
         return () => {
             active = false;
             clearInterval(timer);
-        }
+            timers.forEach(clearTimeout);
+        };
     }, []);
-    return (
-        <section className="aquarium-page">
-            <h1>L’aquarium</h1>
-            <p className="intro">
-                Les créatures dessinées par les visiteurs nagent ici. La page se met
-                à jour toute seule.
-            </p>
 
-            {state === "loading" && <p>Chargement...</p>}
-            {state === "error" && <p className="message error">Impossible de
-                charger les dessins.</p>}
-            {state === "ready" && drawings.length === 0 && (
-                <p>L’aquarium est vide pour le moment.</p>
+    // Le bouton se cache quand personne ne touche la souris / l'écran
+    useEffect(() => {
+        let timer;
+        const wake = () => {
+            setIdle(false);
+            clearTimeout(timer);
+            timer = setTimeout(() => setIdle(true), HIDE_BUTTON_MS);
+        };
+        wake();
+        window.addEventListener('pointermove', wake);
+        window.addEventListener('pointerdown', wake);
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener('pointermove', wake);
+            window.removeEventListener('pointerdown', wake);
+        };
+    }, []);
+
+    return (
+        <main className='aquarium-screen'>
+            <Aquarium items={items} />
+            {supported && (
+                <button
+                    type='button'
+                    className={`icon-btn fs-btn ${idle ? 'idle' : ''}`}
+                    onClick={toggleFullscreen}
+                    aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
+                >
+                    ⛶
+                </button>
             )}
-            {state === "ready" && drawings.length > 0 && <Aquarium drawings=
-                {drawings} />}
-        </section>
+        </main>
     );
 }

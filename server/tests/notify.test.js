@@ -61,4 +61,27 @@ describe("notify", () => {
         await notify("alerts", "t-404", "bonjour");
         expect(true).toBe(true);
     });
+
+    it("tague le rôle admin quand mentionRole est demandé", async () => {
+        vi.stubEnv("DISCORD_ADMIN_ROLE_ID", "123456");
+        await notify("alerts", "t-role", "à valider", { mentionRole: true });
+        const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+        expect(body.content.startsWith("<@&123456> ")).toBe(true);
+        expect(body.allowed_mentions).toEqual({ roles: ["123456"] });
+    });
+
+    it("ne tague personne si mentionRole n'est pas demandé", async () => {
+        vi.stubEnv("DISCORD_ADMIN_ROLE_ID", "123456");
+        await notify("alerts", "t-sans-role", "info");
+        const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+        expect(body.content.includes("<@&")).toBe(false);
+        expect(body.allowed_mentions).toBe(undefined);
+    });
+
+    it("n'ajoute pas de tag si l'identifiant du rôle n'est pas configuré", async () => {
+        vi.stubEnv("DISCORD_ADMIN_ROLE_ID", "");
+        await notify("alerts", "t-role-vide", "à valider", { mentionRole: true });
+        const body = JSON.parse(fetchMock.mock.calls[0][1].body);
+        expect(body.content.includes("<@&")).toBe(false);
+    });
 });

@@ -5,7 +5,7 @@ import ToolPanel from "../components/ToolPanel.jsx";
 import ConfirmDialog from "../components/ConfirmDialog.jsx";
 import InfoDialog from "../components/InfoDialog.jsx";
 import { submitDrawing } from "../api.js";
-import { useKiosk } from "../kioks.js";
+import { useKiosk } from "../kiosk.js";
 
 const MESSAGES = {
     loading: "Analyse de ton dessin en cours...",
