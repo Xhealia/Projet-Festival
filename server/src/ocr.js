@@ -1,7 +1,7 @@
 const OCR_URL = "https://api.ocr.space/parse/image";
-const MAX_BYTES = 1024 * 1024; // limite de l'offre gratuite OCR.space : 1 Mo
+const MAX_BYTES = 1024 * 1024; // limite de l"offre gratuite OCR.space : 1 Mo
 
-// Lit le texte écrit sur le dessin. Renvoie "" s'il n'y a pas de texte.
+// Lit le texte écrit sur le dessin. Renvoie "" s"il n"y a pas de texte.
 export async function readText(buffer) {
     if (buffer.length > MAX_BYTES) {
         throw new Error("Image trop lourde pour l'OCR (1 Mo maximum)");

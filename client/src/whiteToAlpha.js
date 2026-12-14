@@ -1,5 +1,5 @@
-// Rend le fond blanc d'un dessin transparent ("color to alpha").
-// `data` est le tableau RGBA d'un ImageData : il est modifié sur place.
+// Rend le fond blanc d"un dessin transparent ("color to alpha").
+// `data` est le tableau RGBA d"un ImageData : il est modifié sur place.
 export function whiteToAlpha(data) {
     for (let i = 0; i < data.length; i += 4) {
         const r = data[i];

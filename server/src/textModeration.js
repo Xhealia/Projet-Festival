@@ -1,6 +1,6 @@
 const OPENAI_URL = "https://api.openai.com/v1/moderations";
 
-// Petite liste de secours, vérifiée avant l'appel à l'API 
+// Petite liste de secours, vérifiée avant l"appel à l"API 
 const BLOCKED_WORDS = new Set([
     "connard", "connasse", "salope", "pute", "putain", "merde", "fdp", "ntm",
     "nazi", "hitler", "bite", "couille", "couilles", "bordel","pd","pedale",
@@ -22,7 +22,7 @@ export function hasBlockedWord(text) {
     );
 }
 
-// Vérifie le texte avec l'API Moderation d'OpenAI
+// Vérifie le texte avec l"API Moderation d"OpenAI
 export async function moderateText(text) {
     const res = await fetch(OPENAI_URL, {
         method: "POST",

@@ -13,7 +13,7 @@ function heure() {
 }
 
 // channel    : "alerts" ou "drawings"
-// type       : nom de l'événement ("rejected", "unavailable"...)
+// type       : nom de l"événement ("rejected", "unavailable"...)
 // message    : texte affiché dans Discord
 // throttleMs : délai minimum entre deux messages du même type
 // image      : (facultatif) Buffer PNG à joindre au message

@@ -4,12 +4,10 @@ import AquariumPage from './pages/AquariumPage.jsx';
 
 export default function App() {
   return (
-      <main className='page'>
-        <Routes>
-          <Route path='/' element={<DrawPage />} />
-          <Route path='/aquarium' element={<AquariumPage />} />
-          <Route path='*' element={<p>Page introuvable.</p>} />
-        </Routes>
-      </main>
+    <Routes>
+      <Route path='/' element={<DrawPage />} />
+      <Route path='/aquarium' element={<AquariumPage />} />
+      <Route path='*' element={<p style={{ padding: 24 }}>Page introuvable.</p>} />
+    </Routes>
   );
 }
