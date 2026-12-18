@@ -110,7 +110,7 @@ button:disabled {
   background: #fff;
 }
 
-.tools button[aria-pressed='true'] {
+.tools button[aria-pressed="true"] {
   background: var(--bleu);
   color: #fff;
   border-color: var(--bleu);

@@ -1,8 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
-import Aquarium from '../components/Aquarium.jsx';
-import { listDrawings } from '../api.js';
-import { useKiosk } from '../kiosk.js';
-import { mergeItems } from '../mergeItems.js';
+import { useEffect, useRef, useState } from "react";
+import Aquarium from "../components/Aquarium.jsx";
+import { listDrawings } from "../api.js";
+import { useKiosk } from "../kiosk.js";
+import { mergeItems } from "../mergeItems.js";
 
 const REFRESH_MS = 4000;
 const LEAVE_MS = 1500;
@@ -52,28 +52,22 @@ export default function AquariumPage() {
             timer = setTimeout(() => setIdle(true), HIDE_BUTTON_MS);
         };
         wake();
-        window.addEventListener('pointermove', wake);
-        window.addEventListener('pointerdown', wake);
+        window.addEventListener("pointermove", wake);
+        window.addEventListener("pointerdown", wake);
         return () => {
             clearTimeout(timer);
-            window.removeEventListener('pointermove', wake);
-            window.removeEventListener('pointerdown', wake);
+            window.removeEventListener("pointermove", wake);
+            window.removeEventListener("pointerdown", wake);
         };
     }, []);
 
     return (
-        <main className='aquarium-screen'>
+        <main className="aquarium-screen">
+            <div className="sea-rays" aria-hidden="true" />
+            <div className="sea-bubbles" aria-hidden="true" />
+            <div className="seabed" aria-hidden="true" />
             <Aquarium items={items} />
-            {supported && (
-                <button
-                    type='button'
-                    className={`icon-btn fs-btn ${idle ? 'idle' : ''}`}
-                    onClick={toggleFullscreen}
-                    aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
-                >
-                    ⛶
-                </button>
-            )}
+            
         </main>
     );
 }

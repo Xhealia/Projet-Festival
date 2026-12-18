@@ -54,7 +54,7 @@ export function adminRouter({ uploadDir, store }) {
     const currentUser = (req) =>
         readSession(parseCookies(req.headers.cookie)[COOKIE], config().secret);
 
-    // ----- Connexion -----
+    // Connexion 
     router.post("/login", (req, res) => {
         const cfg = config();
         if (!isConfigured(cfg)) return res.status(503).json({ error: "Administration non configurée" });
@@ -86,7 +86,7 @@ export function adminRouter({ uploadDir, store }) {
         res.json({ configured: isConfigured(cfg), user });
     });
 
-    // ----- Tout ce qui suit demande d'être connecté -----
+    // Tout ce qui suit demande d'être connecté 
     router.use((req, res, next) => {
         if (!currentUser(req)) return res.status(401).json({ error: "Connexion requise" });
         next();

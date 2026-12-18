@@ -1,5 +1,5 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
-import { floodFill, hexToRgba } from '../floodFill.js';
+import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
+import { floodFill, hexToRgba } from "../floodFill.js";
 
 const MAX_EXPORT = 1280; // taille maximale (en pixels) de l'image envoyée
 
@@ -17,7 +17,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas(
         callback.current = onHistoryChange;
     });
 
-    const ctx = () => canvasRef.current.getContext('2d', { willReadFrequently: true });
+    const ctx = () => canvasRef.current.getContext("2d", { willReadFrequently: true });
 
     const notify = () => {
         const h = history.current;
@@ -26,7 +26,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas(
 
     const fillWhite = () => {
         const c = canvasRef.current;
-        ctx().fillStyle = '#ffffff';
+        ctx().fillStyle = "#ffffff";
         ctx().fillRect(0, 0, c.width, c.height);
     };
 
@@ -63,10 +63,10 @@ const DrawingCanvas = forwardRef(function DrawingCanvas(
             const h = Math.max(1, Math.round(wrap.clientHeight * dpr));
             if (w === canvas.width && h === canvas.height) return;
 
-            const keep = document.createElement('canvas');
+            const keep = document.createElement("canvas");
             keep.width = canvas.width;
             keep.height = canvas.height;
-            if (canvas.width && canvas.height) keep.getContext('2d').drawImage(canvas, 0, 0);
+            if (canvas.width && canvas.height) keep.getContext("2d").drawImage(canvas, 0, 0);
 
             canvas.width = w;
             canvas.height = h;
@@ -113,11 +113,11 @@ const DrawingCanvas = forwardRef(function DrawingCanvas(
             new Promise((resolve) => {
                 const c = canvasRef.current;
                 const scale = Math.min(1, MAX_EXPORT / Math.max(c.width, c.height));
-                const out = document.createElement('canvas');
+                const out = document.createElement("canvas");
                 out.width = Math.max(1, Math.round(c.width * scale));
                 out.height = Math.max(1, Math.round(c.height * scale));
-                out.getContext('2d').drawImage(c, 0, 0, out.width, out.height);
-                out.toBlob(resolve, 'image/png');
+                out.getContext("2d").drawImage(c, 0, 0, out.width, out.height);
+                out.toBlob(resolve, "image/png");
             }),
     }));
 
@@ -140,7 +140,7 @@ const DrawingCanvas = forwardRef(function DrawingCanvas(
         if (disabled || !e.isPrimary) return;
         const { x, y } = pos(e);
 
-        if (tool === 'fill') {
+        if (tool === "fill") {
             const c = canvasRef.current;
             const img = ctx().getImageData(0, 0, c.width, c.height);
             if (floodFill(img, x, y, hexToRgba(color))) {
@@ -153,12 +153,12 @@ const DrawingCanvas = forwardRef(function DrawingCanvas(
         drawing.current = true;
         canvasRef.current.setPointerCapture(e.pointerId);
         const g = ctx();
-        const paint = tool === 'eraser' ? '#ffffff' : color;
+        const paint = tool === "eraser" ? "#ffffff" : color;
         g.strokeStyle = paint;
         g.fillStyle = paint;
         g.lineWidth = lineWidth();
-        g.lineCap = 'round';
-        g.lineJoin = 'round';
+        g.lineCap = "round";
+        g.lineJoin = "round";
         // Un simple appui laisse un point
         g.beginPath();
         g.arc(x, y, g.lineWidth / 2, 0, Math.PI * 2);
@@ -182,11 +182,11 @@ const DrawingCanvas = forwardRef(function DrawingCanvas(
     };
 
     return (
-        <div className='canvas-wrap' ref={wrapRef}>
+        <div className="canvas-wrap" ref={wrapRef}>
             <canvas
                 ref={canvasRef}
                 className={`canvas tool-${tool}`}
-                aria-label='Zone de dessin'
+                aria-label="Zone de dessin"
                 onPointerDown={start}
                 onPointerMove={move}
                 onPointerUp={stop}

@@ -1,0 +1,102 @@
+:root {
+    --abyss: #0e2d3f;
+    --deep: #176980;
+    --verdigris: #3a928a;
+    --brass: #b8893a;
+    --brass-light: #e0b866;
+    --brass-dark: #6e4c17;
+    --copper: #9c5a2b;
+    --parchment: #efe2c0;
+    --ink: #2b1d12;
+    --glow: #e6c36a;
+    --bleu: #216476;
+    --texte: #2b1d12;
+    --ok: #2f6f6a;
+    --ko: #8f2d1f;
+    --font-title: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-body: "IM Fell English", Georgia, "Times New Roman", serif;
+    --plate: linear-gradient(160deg, #d9ae5a 0%, #b8893a 45%, #7d5a1d 100%);
+}
+
+
+.aquarium-screen {
+    background: linear-gradient(#1a6070 0%, #124d5d 35%, #143e56 100%);
+}
+
+.sea-rays {
+    position: absolute;
+    inset: -20% -10% 30% -10%;
+    pointer-events: none;
+    background: repeating-conic-gradient(from 190deg at 50% -10%,
+            rgba(230, 195, 106, 0.16) 0deg 4deg,
+            transparent 4deg 13deg);
+    mask-image: linear-gradient(#000, transparent 80%);
+    -webkit-mask-image: linear-gradient(#000, transparent 80%);
+    animation: sway 14s ease-in-out infinite alternate;
+}
+
+.sea-bubbles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-repeat: repeat;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.35) 0 3px, transparent 4px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.28) 0 5px, transparent 6px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.22) 0 2px, transparent 3px);
+    background-size: 320px 600px, 410px 450px, 230px 750px;
+    background-position: 40px 0, 200px 0, 120px 0;
+    animation: rise 40s linear infinite;
+}
+
+.seabed {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 22%;
+    pointer-events: none;
+    background: url("/seabed.svg") bottom / 100% 100% no-repeat;
+}
+
+.aquarium {
+    z-index: 2;
+}
+
+.fish.arriving img {
+    filter: drop-shadow(0 0 22px rgba(230, 195, 106, 0.95));
+}
+
+.fs-btn {
+    z-index: 30;
+    right: 26px;
+    bottom: 26px;
+    color: var(--parchment);
+    background: linear-gradient(#17505c, #0d3a46);
+    border: 2px solid var(--brass);
+}
+
+@keyframes rise {
+    to {
+        background-position: 40px -1200px, 200px -900px, 120px -1500px;
+    }
+}
+
+@keyframes sway {
+    from {
+        transform: rotate(-2deg);
+    }
+
+    to {
+        transform: rotate(2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sea-rays,
+    .sea-bubbles {
+        animation: none;
+    }
+}
+

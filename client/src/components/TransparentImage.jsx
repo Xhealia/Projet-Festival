@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
-import { whiteToAlpha } from '../whiteToAlpha.js';
+import { useEffect, useRef, useState } from "react";
+import { whiteToAlpha } from "../whiteToAlpha.js";
 
 // Cherche le rectangle qui contient le dessin (les pixels non transparents)
 function contentBox(data, width, height) {
@@ -35,10 +35,10 @@ export default function TransparentImage({ url, alt, width, onReady }) {
         let active = true;
         const img = new Image();
         img.onload = () => {
-            const canvas = document.createElement('canvas');
+            const canvas = document.createElement("canvas");
             canvas.width = img.naturalWidth;
             canvas.height = img.naturalHeight;
-            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            const ctx = canvas.getContext("2d", { willReadFrequently: true });
             ctx.drawImage(img, 0, 0);
             const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height);
             whiteToAlpha(pixels.data);
@@ -53,13 +53,13 @@ export default function TransparentImage({ url, alt, width, onReady }) {
                 const y = Math.max(0, box.y - m);
                 const w = Math.min(canvas.width - x, box.w + 2 * m);
                 const h = Math.min(canvas.height - y, box.h + 2 * m);
-                out = document.createElement('canvas');
+                out = document.createElement("canvas");
                 out.width = w;
                 out.height = h;
-                out.getContext('2d').drawImage(canvas, x, y, w, h, 0, 0, w, h);
+                out.getContext("2d").drawImage(canvas, x, y, w, h, 0, 0, w, h);
             }
             if (active) {
-                setSrc(out.toDataURL('image/png'));
+                setSrc(out.toDataURL("image/png"));
                 ready.current?.(out.width, out.height);
             }
         };
@@ -77,6 +77,6 @@ export default function TransparentImage({ url, alt, width, onReady }) {
     }, [url]);
 
     if (!src) return null;
-    const style = width ? { width } : { width: '100%', height: '100%' };
+    const style = width ? { width } : { width: "100%", height: "100%" };
     return <img src={src} alt={alt} style={style} draggable={false} />;
 }

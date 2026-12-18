@@ -1,1 +1,14 @@
 {"t":"2026-12-14T20:56:00.531Z","type":"accepted","id":"15edc7b9-7b6f-48b8-a797-e51247b5319f","ms":1002,"ops":{"ocr":1,"openai":0,"sightengine":1},"down":[]}
+{"t":"2026-12-16T12:44:48.664Z","type":"pending","id":"ac18570c-881d-47c6-bccf-7b7619f680a7","ms":2396,"ops":{"ocr":1,"openai":0,"sightengine":1},"down":["sightengine"]}
+{"t":"2026-12-16T12:45:24.411Z","type":"pending","id":"62f0451c-2564-4ea8-bba5-ea1c5c0fadc6","ms":939,"ops":{"ocr":1,"openai":0,"sightengine":1},"down":["sightengine"]}
+{"t":"2026-12-16T12:52:19.614Z","type":"manual_rejected","id":"ac18570c-881d-47c6-bccf-7b7619f680a7"}
+{"t":"2026-12-16T12:52:20.707Z","type":"manual_rejected","id":"62f0451c-2564-4ea8-bba5-ea1c5c0fadc6"}
+{"t":"2026-12-16T12:52:24.498Z","type":"deleted","id":"15edc7b9-7b6f-48b8-a797-e51247b5319f"}
+{"t":"2026-12-16T12:52:24.788Z","type":"deleted","id":"8ba140b6-b9f3-4f47-bc84-9c6164a040d9"}
+{"t":"2026-12-16T12:52:25.081Z","type":"deleted","id":"b337f7bc-ecbd-4684-bb6c-e57f81ebefed"}
+{"t":"2026-12-16T12:52:30.259Z","type":"cleared","count":12}
+{"t":"2026-12-16T12:53:04.218Z","type":"pending","id":"29da8794-a73b-4c0b-bc59-1835fd5dbb2d","ms":1127,"ops":{"ocr":1,"openai":0,"sightengine":1},"down":["sightengine"]}
+{"t":"2026-12-16T12:53:40.547Z","type":"manual_accepted","id":"29da8794-a73b-4c0b-bc59-1835fd5dbb2d"}
+{"t":"2026-12-16T13:20:11.736Z","type":"accepted","id":"0ff76d57-7588-44cb-a374-21bac9d74e25","ms":2035,"ops":{"ocr":1,"openai":0,"sightengine":1},"down":[]}
+{"t":"2026-12-16T13:20:22.426Z","type":"accepted","id":"0a5955d3-4b51-40a4-85cc-9a1aaa86b13b","ms":4484,"ops":{"ocr":1,"openai":0,"sightengine":1},"down":[]}
+{"t":"2026-12-18T12:38:31.138Z","type":"accepted","id":"73cf1281-7656-4688-a3aa-2724c32178a6","ms":1774,"ops":{"ocr":1,"openai":0,"sightengine":1},"down":[]}

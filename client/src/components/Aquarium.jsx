@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef } from 'react';
-import TransparentImage from './TransparentImage.jsx';
-import { easeInOut, facing, spawnFish, stepFish } from '../fishPhysics.js';
+import { useCallback, useEffect, useRef } from "react";
+import TransparentImage from "./TransparentImage.jsx";
+import { easeInOut, facing, spawnFish, stepFish } from "../fishPhysics.js";
 
 const HOLD_S = 1.4; // le nouveau dessin reste grand au centre
 const MOVE_S = 2.6; // puis rejoint doucement l'aquarium
@@ -48,7 +48,7 @@ export default function Aquarium({ items }) {
     }, []);
 
     useEffect(() => {
-        reduced.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const box = boxRef.current;
         const measure = () => {
             size.current = { W: box.clientWidth, H: box.clientHeight };
@@ -110,9 +110,9 @@ export default function Aquarium({ items }) {
 
                 const e = f.el;
                 e.style.opacity = String(Math.max(0, opacity));
-                e.style.zIndex = arriving ? '10' : '1';
+                e.style.zIndex = arriving ? "10" : "1";
                 e.style.transform = `translate(${cx - p.w / 2}px, ${cy - p.h / 2}px) scale(${flip * scale}, ${scale})`;
-                e.classList.toggle('arriving', arriving);
+                e.classList.toggle("arriving", arriving);
             }
         };
         frame = requestAnimationFrame(tick);
@@ -124,10 +124,10 @@ export default function Aquarium({ items }) {
     }, []);
 
     return (
-        <div className='aquarium' ref={boxRef} aria-label='Aquarium'>
+        <div className="aquarium" ref={boxRef} aria-label="Aquarium">
             {items.map(({ id, url }) => (
-                <div key={id} className='fish' ref={register(id)} style={{ opacity: 0 }}>
-                    <TransparentImage url={url} alt='' onReady={(w, h) => onReady(id, w, h)} />
+                <div key={id} className="fish" ref={register(id)} style={{ opacity: 0 }}>
+                    <TransparentImage url={url} alt="" onReady={(w, h) => onReady(id, w, h)} />
                 </div>
             ))}
         </div>

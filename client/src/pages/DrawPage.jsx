@@ -37,28 +37,28 @@ export default function DrawPage() {
         const onKey = (e) => {
             if (!(e.ctrlKey || e.metaKey)) return;
             const key = e.key.toLowerCase();
-            if (key === 'z' && !e.shiftKey) {
+            if (key === "z" && !e.shiftKey) {
                 e.preventDefault();
                 undo();
-            } else if (key === 'y' || (key === 'z' && e.shiftKey)) {
+            } else if (key === "y" || (key === "z" && e.shiftKey)) {
                 e.preventDefault();
                 redo();
             }
         };
-        window.addEventListener('keydown', onKey);
-        return () => window.removeEventListener('keydown', onKey);
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
     }, [undo, redo]);
 
     // Le message de résultat disparaît tout seul
     useEffect(() => {
-        if (status === 'idle' || status === 'loading') return undefined;
-        const timer = setTimeout(() => setStatus('idle'), 6000);
+        if (status === "idle" || status === "loading") return undefined;
+        const timer = setTimeout(() => setStatus("idle"), 6000);
         return () => clearTimeout(timer);
     }, [status]);
 
     const askSend = () => {
         if (canvasRef.current.isBlank()) {
-            setStatus('blank');
+            setStatus("blank");
             return;
         }
         setConfirmOpen(true);
@@ -66,25 +66,25 @@ export default function DrawPage() {
 
     const send = async () => {
         setConfirmOpen(false);
-        setStatus('loading');
+        setStatus("loading");
         try {
             const blob = await canvasRef.current.toBlob();
             const result = await submitDrawing(blob);
-            if (result.status === 'approved' || result.status === 'pending') {
+            if (result.status === "approved" || result.status === "pending") {
                 canvasRef.current.reset();
                 setStatus(result.status);
-            } else if (result.status === 'rejected') {
-                setStatus('rejected');
+            } else if (result.status === "rejected") {
+                setStatus("rejected");
             } else {
-                setStatus('error');
+                setStatus("error");
             }
         } catch {
-            setStatus('error');
+            setStatus("error");
         }
     };
 
     return (
-        <main className='draw-screen'>
+        <main className="draw-screen">
             <DrawingCanvas
                 ref={canvasRef}
                 color={color}
@@ -94,12 +94,12 @@ export default function DrawPage() {
                 onHistoryChange={setHistory}
             />
 
-            <header className='toolbar'>
+            <header className="toolbar">
                 <ColorPalette
                     color={color}
                     onChange={(c) => {
                         setColor(c);
-                        if (tool === 'eraser') setTool('pen');
+                        if (tool === "eraser") setTool("pen");
                     }}
                 />
                 <ToolPanel
@@ -114,35 +114,35 @@ export default function DrawPage() {
                     canRedo={history.canRedo}
                     disabled={busy}
                 />
-                <div className='toolbar-end'>
-                    <button type='button' className='primary' onClick={askSend} disabled={busy}>
+                <div className="toolbar-end">
+                    <button type="button" className="primary" onClick={askSend} disabled={busy}>
                         Envoyer
                     </button>
                     {supported && (
                         <button
-                            type='button'
-                            className='icon-btn'
+                            type="button"
+                            className="icon-btn"
                             onClick={toggleFullscreen}
-                            aria-label={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
-                            title={isFullscreen ? 'Quitter le plein écran' : 'Plein écran'}
+                            aria-label={isFullscreen ? "Quitter le plein écran" : "Plein écran"}
+                            title={isFullscreen ? "Quitter le plein écran" : "Plein écran"}
                         >
                             ⛶
                         </button>
                     )}
                     <button
-                        type='button'
-                        className='icon-btn'
+                        type="button"
+                        className="icon-btn"
                         onClick={() => setInfoOpen(true)}
-                        aria-label='Informations'
-                        title='Informations'
+                        aria-label="Informations"
+                        title="Informations"
                     >
                         i
                     </button>
                 </div>
             </header>
 
-            {status !== 'idle' && (
-                <p role='status' className={`toast ${status}`}>
+            {status !== "idle" && (
+                <p role="status" className={`toast ${status}`}>
                     {MESSAGES[status]}
                 </p>
             )}

@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
-import ConfirmDialog from '../../components/ConfirmDialog.jsx';
-import { adminClear, adminDelete, adminDrawings, AuthError } from '../../api.js';
+import { useCallback, useEffect, useState } from "react";
+import ConfirmDialog from "../../components/ConfirmDialog.jsx";
+import { adminClear, adminDelete, adminDrawings, AuthError } from "../../api.js";
 
 export default function DrawingsTab({ onAuthLost }) {
     const [list, setList] = useState(null);
-    const [error, setError] = useState('');
+    const [error, setError] = useState("");
     const [confirmClear, setConfirmClear] = useState(false);
 
     const load = useCallback(async () => {
@@ -32,7 +32,7 @@ export default function DrawingsTab({ onAuthLost }) {
     }, [onAuthLost]);
 
     const run = async (action) => {
-        setError('');
+        setError("");
         try {
             await action();
             await load();
@@ -42,29 +42,29 @@ export default function DrawingsTab({ onAuthLost }) {
         }
     };
 
-    if (!list) return <p className='empty'>Chargement...</p>;
+    if (!list) return <p className="empty">Chargement...</p>;
 
     return (
         <>
-            <div className='bar'>
+            <div className="bar">
                 <span>{list.length} dessin(s) dans l’aquarium</span>
                 <button
-                    type='button'
-                    className='danger'
+                    type="button"
+                    className="danger"
                     disabled={list.length === 0}
                     onClick={() => setConfirmClear(true)}
                 >
                     Vider l’aquarium
                 </button>
             </div>
-            {error && <p className='message error'>{error}</p>}
-            {list.length === 0 && <p className='empty'>L’aquarium est vide.</p>}
-            <ul className='cards'>
+            {error && <p className="message error">{error}</p>}
+            {list.length === 0 && <p className="empty">L’aquarium est vide.</p>}
+            <ul className="cards">
                 {list.map((d) => (
-                    <li key={d.id} className='card'>
-                        <img src={d.url} alt='Dessin de l’aquarium' className='card-img' />
-                        <div className='card-actions'>
-                            <button type='button' className='danger' onClick={() => run(() => adminDelete(d.id))}>
+                    <li key={d.id} className="card">
+                        <img src={d.url} alt="Dessin de l’aquarium" className="card-img" />
+                        <div className="card-actions">
+                            <button type="button" className="danger" onClick={() => run(() => adminDelete(d.id))}>
                                 Supprimer
                             </button>
                         </div>
@@ -74,9 +74,9 @@ export default function DrawingsTab({ onAuthLost }) {
 
             <ConfirmDialog
                 open={confirmClear}
-                title='Vider tout l’aquarium ?'
-                confirmLabel='Tout supprimer'
-                cancelLabel='Annuler'
+                title="Vider tout l’aquarium ?"
+                confirmLabel="Tout supprimer"
+                cancelLabel="Annuler"
                 onCancel={() => setConfirmClear(false)}
                 onConfirm={() => {
                     setConfirmClear(false);

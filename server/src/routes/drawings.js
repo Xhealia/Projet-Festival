@@ -94,7 +94,7 @@ export function drawingsRouter({ moderate, uploadDir, store }) {
                 notify(
                     "alerts",
                     "pending",
-                    `🕵️ ${count} dessin(s) à valider à la main (service en panne : ${info.down.join(", ")}).${link}`,
+                    `${count} dessin(s) à valider à la main (service en panne : ${info.down.join(", ")}).${link}`,
                     { throttleMs: 60 * 1000, mentionRole: true }
                 );
                 await checkQuota(store);
